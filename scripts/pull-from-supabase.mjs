@@ -112,9 +112,12 @@ function writeMore(n) {
     `previous_chapter: "/novels/${id}/"`,
     `token: ${q(n.token)}`,
     `appname: ${q(n.appname || "NovelMaster")}`,
+  ];
+  if (n.serial_link) fm.push(`serial_link: ${q(n.serial_link)}`);
+  fm.push(
     "---",
     "",
-  ];
+  );
   const path = join(OUT_DIR, id, "more.md");
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, fm.join("\n"), "utf8");
@@ -126,7 +129,7 @@ async function main() {
   try {
     novels = await fetchAll(
       "novels",
-      "id,title,author,description,body,cover_image,genre,genres,featured,views,rating,rating_count,status,completed,chapter_count,appname,token,last_updated,created_at",
+      "id,title,author,description,body,cover_image,genre,genres,featured,views,rating,rating_count,status,completed,chapter_count,appname,token,serial_link,last_updated,created_at",
       "id.asc"
     );
   } catch (err) {

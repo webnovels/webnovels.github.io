@@ -11,6 +11,19 @@ layout: default
   <div class="chapter-content">
     <div class="app-download-section">
       <h3>Continue Reading Full Content</h3>
+      {% if page.serial_link %}
+      <p>Read the full story on the official site</p>
+      <div class="download-buttons">
+        <a href="{{ page.serial_link }}" target="_blank" rel="noopener"
+        class="download-btn android"
+        data-app-store="Official"
+        data-platform="Web"
+        onclick="gtmTrackDownload('DIRECT');">
+          <i class="icon-android"></i>
+          Read More{% if page.appname %} on {{ page.appname }}{% endif %}
+        </a>
+      </div>
+      {% else %}
       <p>Download App:{% if page.appname %}{{page.appname}}{% else %}NovelMaster{% endif %} to access more chapters</p>
       
       <div class="download-buttons">
@@ -43,6 +56,7 @@ layout: default
         </div>
         <span id="copyMessage" class="copy-message">Token copied!</span>
       </div>
+      {% endif %}
 
       <div>
         If you like this ,can <a href="https://ko-fi.com/ryanbrooks2000">give me a coffee</a>.
@@ -349,6 +363,14 @@ layout: default
       Android:{
         default: 'https://play.google.com/store/apps/details?id=com.master.novel',
       }
+    },
+    goodnovel:{
+      IOS: {
+        default: 'https://apps.apple.com/us/app/goodnovel/id1503128132',
+      },
+      Android:{
+        default: 'https://play.google.com/store/apps/details?id=com.read.goodnovel',
+      }
     }
     
   };
@@ -405,9 +427,11 @@ layout: default
     .then(res => res.json())
     .then(data => {
       country = data.country_code; // 比如 'US', 'CN', 'IN' 等
-      let ioslink = downloadLinks[appname]['IOS']?.[country] || downloadLinks[appname]['IOS']?.default;
+      const links = downloadLinks[appname];
+      if (!links || !document.getElementById('iosBtn')) return;
+      let ioslink = links['IOS']?.[country] || links['IOS']?.default;
       document.getElementById("iosBtn").href = ioslink;
-      let androidlink = downloadLinks[appname]['Android']?.[country] || downloadLinks[appname]['Android']?.default;
+      let androidlink = links['Android']?.[country] || links['Android']?.default;
       document.getElementById("androidBtn").href = androidlink;
     });
 

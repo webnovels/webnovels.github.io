@@ -30,6 +30,7 @@ create table if not exists public.novels (
   chapter_count integer default 0,
   appname       text,
   token         text,
+  serial_link   text,
   last_updated  timestamptz,
   created_at    timestamptz default now()
 );
