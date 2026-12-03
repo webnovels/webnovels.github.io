@@ -72,3 +72,11 @@ exclude:
   - supabase/
   - scripts/
   - seodoc/
+
+# Adsterra 广告配置（enabled: false 即可全站关闭）
+adsterra:
+  enabled: true
+  social_bar: "https://bauval.org/14/1a7811ea417d4944576dc325b2be4c18"
+  native_bar: "https://bauval.org/21/b5f172e1b4dd73e35d84f383d130b32e"
+  native_container_id: "container-b5f172e1b4dd73e35d84f383d130b32e"
+  smart_link: "https://araplhn.org/4/2dfb73cf4ac5616bc770261fb337f7a2"

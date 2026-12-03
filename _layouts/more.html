@@ -60,7 +60,11 @@ layout: default
 
       <div>
         If you like this ,can <a href="https://ko-fi.com/ryanbrooks2000">give me a coffee</a>.
-        <!-- <p>This is <a href="https://www.profitableratecpm.com/qaf62advmj?key=2dfb73cf4ac5616bc770261fb337f7a2">an advertising link</a>. If you like this site, you can click to support it, which will support me to continue my efforts.</p> -->
+        {%- if site.adsterra.enabled -%}
+        <p class="support-ad-link">
+          Want more to read? <a href="{{ site.adsterra.smart_link }}" target="_blank" rel="nofollow sponsored noopener">Discover recommended stories here</a> — it helps keep this site free.
+        </p>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -95,6 +99,7 @@ layout: default
         crossorigin="anonymous"
         async>
 </script>
+{% include adsterra-native.html %}
 {%- include alsolike.html -%}
 <div class="sharethis-inline-share-buttons"></div>
 <style>
@@ -214,6 +219,17 @@ layout: default
       color: #4CAF50;
       font-size: 14px;
       margin-top: 5px;
+    }
+
+    .support-ad-link {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+    }
+
+    .support-ad-link a {
+      color: #3498db;
+      text-decoration: underline;
     }
     
     
