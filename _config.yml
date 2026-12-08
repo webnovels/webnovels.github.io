@@ -21,7 +21,7 @@
 title: WebNovels
 email: 
 description: >- # this means to ignore newlines until "baseurl:"
-  Discover captivating original novels, web serials, and fiction stories. Read .
+  Discover captivating original novels, web serials, and fiction stories. Read free chapters of your next favorite story online.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://webnovels.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: 
