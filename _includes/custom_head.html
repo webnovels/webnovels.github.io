@@ -51,5 +51,20 @@
   };
   </script>
   <!-- End 统一事件追踪 -->
+
+  <!-- 站点实体结构化数据：关联站外社媒账号 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "description": {{ site.description | strip | jsonify }},
+    "sameAs": [
+      "https://www.pinterest.com/webnovels/",
+      "https://www.facebook.com/profile.php?id=61588074563664"
+    ]
+  }
+  </script>
   </head>
   
